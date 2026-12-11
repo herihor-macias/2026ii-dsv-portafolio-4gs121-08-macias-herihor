@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta http-equiv="Content-Security-Policy"
+              content="default-src 'self';
+                       img-src 'self';
+                       style-src 'self';
+                       base-uri 'self';
+                       form-action 'self'">
+        <meta name="description"
+              content="Formulario para solicitar el préstamo bibliotecario de libros a 
+              domicilio de la Biblioteca Universitaria.">
+        <meta name="author" content="Herihor Macías">
+    
+        <title>Solicitar un préstamo | Biblioteca Universitaria</title>
+        <link rel="icon" href="assets/img/logo-biblioteca.svg" type="image/svg+xml">
+        <link rel="stylesheet" href="assets/css/base.css">
+        <link rel="stylesheet" href="assets/css/tablas.css">
+        <link rel="stylesheet" href="assets/css/formularios.css">
+    </head>
+    <body>
+
+        <a href="#contenido">Saltar al contenido</a>
+
+        <header id="inicio">
+            <img src="assets/img/logo-biblioteca.svg" alt="" width="64" height="64">
+            <hgroup>
+                <h1>Biblioteca Universitaria</h1>
+                <p>Catálogo, servicios y más</p>
+            </hgroup>
+        <p>
+            Equipo 05 &middot; Grupo 4GS121<br>
+            Herihor Macías &middot; 4GS121-08
+        </p>
+        </header>
+
+        <nav aria-label="Navegación del sitio">
+            <h2>La biblioteca</h2>
+            <ul>
+                <li><a href="index.html">Préstamo a domicilio</a></li>
+                <li><a href="catalogo.html">Catálogo y préstamos</a></li>
+                <li><a href="prestamo.html" aria-current="page">Solicitar un préstamo</a></li>
+            </ul>
+        </nav>
+
+        <main id="contenido">
+            <section id="solicitud">
+                <h2>Solicitud de préstamo a domicilio</h2>
+                <form action="/api/prestamos" method="post">
+                
+                <fieldset>
+                    <legend>Datos del usuario</legend>
+
+                     
+                    <label for="nombre">Nombre completo *</label>
+                    <input id="nombre" name="nombre" type="text" autocomplete="name" required>
+                    
+
+                    
+                    <label for="codigo">Código de usuario *</label>
+                    <input id="codigo" name="codigo" type="text"
+                        pattern="[0-9]{8}"
+                        title="Ocho dígitos numéricos"
+                        inputmode="numeric"
+                        aria-describedby="ayuda-codigo" required>
+                   
+                    <p id="ayuda-codigo">Ocho dígitos numéricos, por ejemplo 12345678.</p>
+
+                    
+                    <label for="correo">Correo institucional *</label>
+                    <input id="correo" name="correo" type="email"
+                        autocomplete="email"
+                        pattern=".+@utp\.ac\.pa"
+                        title="Debe terminar en @utp.ac.pa"
+                        aria-describedby="ayuda-correo" required>
+                    
+                    <p id="ayuda-correo">Escriba su correo institucional con dominio @utp.ac.pa.</p>
+                </fieldset>
+
+                <fieldset>
+                    <legend>El libro</legend>
+
+                    
+                    <label for="titulo">Título de la obra *</label>
+                    <input id="titulo" name="titulo" type="text" list="titulos" required>
+                    <datalist id="titulos">
+                        <option value="Clean Code">
+                        <option value="Eloquent JavaScript">
+                        <option value="HTML and CSS: Design and Build Websites">
+                        <option value="Fundamentos de bases de datos">
+                        <option value="Ingeniería del software">
+                    </datalist>
+
+                    <fieldset>
+                        <legend>Ejemplar *</legend>
+                        <input id="ej-1" name="ejemplar" type="radio" value="e1" disabled aria-describedby="ayuda-ej1">
+                        <label for="ej-1">e.1</label>
+                        <input id="ej-2" name="ejemplar" type="radio" value="e2" required>
+                        <label for="ej-2">e.2</label>
+                        <input id="ej-3" name="ejemplar" type="radio" value="e3">
+                        <label for="ej-3">e.3</label>
+                        <input id="ej-4" name="ejemplar" type="radio" value="e4">
+                        <label for="ej-4">e.4</label>
+                        <p id="ayuda-ej1">El e.1 no se presta: se reserva para consulta en sala.</p>
+                    </fieldset>
+
+                    
+                    <label for="retiro">Fecha de retiro *</label>
+                    <input id="retiro" name="retiro" type="date" min="2026-12-04" required>
+                    
+                </fieldset>
+
+                <fieldset>
+                    <legend>Condiciones</legend>
+
+                    <p>
+                        <input id="sin-adeudos" name="sin_adeudos" type="checkbox" value="si" required>
+                        <label for="sin-adeudos">Declaro bajo juramento que no tengo adeudos ni multas 
+                        pendientes en la biblioteca *</label>
+                    </p>
+
+                    <p>
+                        <input id="reglamento" name="reglamento" type="checkbox" value="si" required>
+                        <label for="reglamento">He leído y acepto las <a href="index.html#renovaciones" 
+                        target="_blank" rel="noopener noreferrer">condiciones de renovación</a> 
+                        establecidas en el reglamento *</label>
+                    </p>
+
+                    
+                    <label for="observaciones">Observaciones (opcional)</label>
+                    <textarea id="observaciones" name="observaciones" rows="4" cols="40" maxlength="300"
+                    placeholder="Indique alguna indicación adicional si es necesario..."></textarea>
+                    
+                </fieldset>
+
+                <p>
+                    <button type="submit">Solicitar préstamo</button>
+                    <button type="reset">Borrar formulario</button>
+                </p>
+
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <address>
+            <strong>Biblioteca Universitaria</strong><br>
+            Centro Regional de Veraguas, Santiago, Panamá<br>
+            <a href="mailto:prestamos@biblioteca.example">prestamos@biblioteca.example</a>
+        </address>
+        <p>
+            Última actualización:
+            <time datetime="2026-12-04">4 de diciembre de 2026</time>.
+        </p>
+        <p><a href="#inicio">Volver arriba</a></p>
+        <p>
+            <small>
+                Proyecto académico del curso Desarrollo de Software V, Universidad Tecnológica de Panamá,
+                Centro Regional de Veraguas. El catálogo, los préstamos y los datos de contacto son
+                ficticios.
+            </small>
+        </p>
+    </footer>
+
+</body>
+</html>
