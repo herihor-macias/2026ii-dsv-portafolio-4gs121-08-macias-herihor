@@ -1,0 +1,229 @@
+/* =====================================================================
+   formularios.css — Laboratorio 3 · Biblioteca Universitaria (integrante C)
+   El formulario de prestamo.html. Mobile First: en el teléfono cada
+   etiqueta va encima de su campo; desde 48em, en dos columnas con Grid.
+
+   1. Grupos de campos (fieldset y legend)
+   2. Campos de texto, fecha y área de texto
+   3. Dos columnas desde 48em
+   4. Grupo de ejemplares: botones de opción y e.1 deshabilitado
+   5. Casillas de las condiciones
+   6. Estados: inválido tras interactuar
+   7. Botones
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1. Grupos de campos
+      Cada fieldset es una tarjeta y una cuadrícula de una columna; gap
+      separa los controles sin márgenes en cada uno.
+   --------------------------------------------------------------------- */
+   form > fieldset {
+      border: 1px solid var(--borde);
+      border-radius: var(--radio);
+      background-color: var(--superficie);
+      padding: var(--e3);
+      margin: var(--e3) 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--e1);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+   }
+
+   legend {
+      font-family: "Lora", serif;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: var(--tinta);
+      padding: 0 var(--e1);
+   }
+
+   /* Ayudas de formato en tono suave */
+   form p[id^="ayuda"] {
+      color: var(--texto-suave);
+      font-size: 0.875rem;
+      margin: 0 0 var(--e2);
+      line-height: 1.4;
+   }
+
+/* ---------------------------------------------------------------------
+   2. Campos de texto, fecha y área de texto
+   --------------------------------------------------------------------- */
+   label {
+      font-weight: 600;
+      color: var(--tinta);
+      display: block; /* Flujo de bloque normal para no fragmentar enlaces internos */
+      line-height: 1.4;
+      margin-bottom: var(--e1);
+   }
+
+   input:not([type="radio"]):not([type="checkbox"]), textarea {
+      width: 100%;
+      max-width: 32rem;
+      min-height: 44px; /* Objetivo táctil cómodo */
+      padding: var(--e1) var(--e2);
+      border: 1px solid var(--borde);
+      border-radius: var(--radio);
+      background-color: var(--superficie);
+      color: var(--tinta);
+      font-family: inherit;
+      font-size: 1rem;
+   }
+
+   textarea {
+      min-height: 6rem;
+      resize: vertical;
+      }
+
+/* ---------------------------------------------------------------------
+   3. Dos columnas desde 48em
+      Etiquetas en la primera columna; campos y ayudas en la segunda.
+      El grupo de ejemplares y las casillas ocupan la fila completa.
+   --------------------------------------------------------------------- */
+   @media (width >= 48em) {
+      form > fieldset {
+         grid-template-columns: 13rem minmax(0, 1fr);
+         column-gap: var(--e3);
+         align-items: start;
+      }
+
+      form > fieldset > label {
+         grid-column: 1;
+         padding-top: 0.6rem; /* Alinea visualmente el texto del label con el input */
+      }
+
+      form > fieldset > input,
+      form > fieldset > textarea,
+      form > fieldset > p[id^="ayuda"] {
+         grid-column: 2;
+      }
+
+      /* El fieldset anidado y las casillas ocupan todo el ancho */
+      form > fieldset > fieldset,
+      form > fieldset > p:has(> input) {
+         grid-column: 1 / -1;
+      }
+   }
+
+/* ---------------------------------------------------------------------
+   4. Grupo de ejemplares
+      Grid de dos columnas (botón | etiqueta): en el teléfono, un
+      ejemplar por línea; desde 48em, los tres en fila. Así el botón
+      nunca se separa de su etiqueta. accent-color da el color del sitio
+      sin redibujar los controles. El e.1 deshabilitado se ve tachado y
+      su explicación (aria-describedby) sigue a la vista.
+   --------------------------------------------------------------------- */
+   form > fieldset > fieldset {
+      border: 1px dashed var(--borde);
+      border-radius: var(--radio);
+      padding: var(--e2) var(--e3);
+      margin: var(--e2) 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--e1);
+   }
+
+   @media (width >= 48em) {
+      form > fieldset > fieldset {
+         flex-direction: row;
+         flex-wrap: wrap;
+         align-items: center;
+         gap: var(--e3);
+      }
+   }
+
+   /* Ayuda específica del ejemplar e.1 a todo el ancho dentro del sub-fieldset */
+   form > fieldset > fieldset > p#ayuda-ej1 {
+      width: 100%;
+      margin: var(--e1) 0 0;
+   }
+
+   /* e.1 deshabilitado con aspecto tachado */
+   input:disabled + label {
+      text-decoration: line-through;
+      color: var(--texto-suave);
+      cursor: not-allowed;
+      opacity: 0.7;
+   }
+
+   input:disabled {
+      cursor: not-allowed;
+   }
+
+/* ---------------------------------------------------------------------
+   5. Casillas de las condiciones
+      La casilla y su etiqueta, lado a lado aunque el texto ocupe varias
+      líneas.
+   --------------------------------------------------------------------- */
+   form > fieldset > p:has(> input[type="checkbox"]) {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--e2);
+      margin: var(--e1) 0;
+   }
+
+   form > fieldset > p:has(> input[type="checkbox"]) label {
+      display: inline;
+      margin-bottom: 0;
+      font-weight: normal;
+   }
+
+   /* Objetivos táctiles de al menos 24px (1.5rem) */
+   input[type="checkbox"], input[type="radio"] {
+      width: 1.5rem;
+      height: 1.5rem;
+      accent-color: var(--primario);
+      flex-shrink: 0; /* Impide que la casilla se encoja ante textos largos */
+      cursor: pointer;
+      margin: 0.15rem 0 0;
+   }
+
+/* ---------------------------------------------------------------------
+   6. Estados
+      :user-invalid solo se activa después de que el usuario toca el
+      campo o intenta enviar: no marca en rojo un formulario recién
+      abierto. El borde más grueso no depende solo del color.
+   --------------------------------------------------------------------- */
+   input:user-invalid, textarea:user-invalid {
+      border: 2px solid var(--error);
+   }
+
+/* ---------------------------------------------------------------------
+   7. Botones
+   --------------------------------------------------------------------- */
+   p.acciones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--e2);
+      margin-top: var(--e3);
+   }
+
+   form button {
+      min-height: 44px; /* Objetivo táctil */
+      padding: 0 var(--e3);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: var(--radio);
+      cursor: pointer;
+      transition: opacity 0.2s, background-color 0.2s;
+   }
+
+   button[type="submit"] {
+      background-color: var(--primario);
+      color: var(--superficie);
+      border: 2px solid var(--primario);
+   }
+
+   button[type="submit"]:hover {
+      opacity: 0.9;
+   }
+   
+   button[type="reset"] {
+      background-color: transparent;
+      color: var(--tinta);
+      border: 2px solid var(--borde);
+   }
+
+   button[type="reset"]:hover {
+      background-color: var(--fila);
+   }
