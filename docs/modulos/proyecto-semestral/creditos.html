@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self';
+                   img-src 'self';
+                   style-src 'self';
+                   base-uri 'self';
+                   form-action 'self'">
+    <meta name="description"
+          content="Créditos del proyecto semestral: equipo de desarrollo, tecnologías aplicadas 
+          y licencias de recursos.">
+    <meta name="author" content="Herihor Macías">
+    
+    <title>Créditos | Biblioteca Universitaria</title>
+    <link rel="icon" href="assets/img/logo-biblioteca.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/tablas.css">
+    <link rel="stylesheet" href="assets/css/formularios.css">
+    <link rel="stylesheet" href="assets/css/lab04.css">
+    <script src="assets/js/menu.js" defer></script>
+</head>
+<body>
+
+    <a href="#contenido">Saltar al contenido</a>
+
+    <header id="inicio">
+        <img src="assets/img/logo-biblioteca.svg" alt="" width="64" height="64">
+        <hgroup>
+            <h1>Biblioteca Universitaria</h1>
+            <p>Catálogo, servicios y más</p>
+        </hgroup>
+        <p>
+            Equipo 05 &middot; Grupo 4GS121<br>
+            Herihor Macías &middot; 4GS121-08
+        </p>
+    </header>
+
+    <nav id="menu" aria-label="Navegación del sitio">
+        <h2>La biblioteca</h2>
+        <ul>
+            <li><a href="index.html">Préstamo a domicilio</a></li>
+        </ul>
+    </nav>
+
+    <main id="contenido">
+        <h1>Créditos del Proyecto</h1>
+
+        <!-- Sección 1: Equipo de desarrollo con tarjetas Grid -->
+        <section id="equipo">
+            <h2>Equipo de desarrollo</h2>
+            <div class="grid-tarjetas">
+                <article class="tarjeta-integrante">
+                    <h3>Herihor Macías</h3>
+                    <p class="codigo-estudiante">Código: <strong>4GS121-08</strong></p>
+                    <p>
+                        Desarrollo integral de la solución: maquetación semántica HTML5, diseño visual 
+                        adaptable en CSS3 (Mobile First, Flexbox y Grid) y lógica de 
+                        interacción del cliente en JavaScript nativo consumiendo datos JSON asíncronos.
+                    </p>
+                    <p>
+                        <a href="https://github.com/herihor-macias" target="_blank" rel="noopener 
+                        noreferrer">Perfil en GitHub</a> &middot; 
+                        <a href="https://herihor-macias.github.io/2026ii-dsv-portafolio-4gs121-08-macias-herihor/" 
+                        target="_blank" rel="noopener noreferrer">Portafolio personal</a>
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Sección 2: Sobre el proyecto -->
+        <section id="sobre-proyecto">
+            <h2>Sobre el proyecto</h2>
+            <p>
+                <strong>Asignatura:</strong> Desarrollo de Software V<br>
+                <strong>Profesor:</strong> José Peralta B.<br>
+                <strong>Período:</strong> II Semestre 2026<br>
+                <strong>Institución:</strong> Universidad Tecnológica de Panamá &middot; 
+                Centro Regional de Veraguas
+            </p>
+            <p>
+                <strong>Enlaces del proyecto:</strong><br>
+                &bull; <a href="https://github.com/herihor-macias/2026ii-dsv-proyecto-4gs121-eq05" 
+                target="_blank" rel="noopener noreferrer">Repositorio oficial en GitHub</a><br>
+                &bull; <a href="https://herihor-macias.github.io/2026ii-dsv-proyecto-4gs121-eq05/" 
+                target="_blank" rel="noopener noreferrer">Aplicación web publicada en GitHub Pages</a>
+            </p>
+            <p>
+                Última actualización: <time datetime="2026-12-08">8 de diciembre de 2026</time>.
+            </p>
+            <h3>Tecnologías utilizadas</h3>
+            <ul>
+                <li><strong>HTML5 Semántico:</strong> Estructura accesible, tablas con encabezados 
+                    de dos niveles y formularios con validación nativa.</li>
+                <li><strong>CSS3 Nativo:</strong> Sistema de variables de diseño, modo oscuro con 
+                    <code>prefers-color-scheme</code>, diseño responsive con Flexbox y Grid sin frameworks.</li>
+                <li><strong>JavaScript (ES6+):</strong> Manipulación segura del DOM sin 
+                    <code>innerHTML</code>, promesas con <code>async/await</code> y delegación de eventos.</li>
+                <li><strong>Datos JSON &amp; HTTP:</strong> Consumo asíncrono mediante peticiones 
+                    <code>fetch</code> bajo arquitectura cliente-servidor.</li>
+                <li><strong>Control de versiones:</strong> Git, GitHub y despliegue continuo con 
+                    GitHub Pages.</li>
+            </ul>
+        </section>
+
+        <!-- Sección 3: Fuentes y licencias -->
+        <section id="fuentes-licencias">
+            <h2>Fuentes y licencias</h2>
+            <p>
+                <strong>Normativa bibliotecaria:</strong> Las reglas del servicio se basan en el
+                <a href="https://sistemadebibliotecas.utp.ac.pa/reglamento-de-sistema-de-bibliotecas" 
+                target="_blank" rel="noopener noreferrer"><cite>Reglamento de Servicios Bibliotecarios 
+                    del Sistema de Bibliotecas de la Universidad Tecnológica de Panamá</cite></a>.
+            </p>
+            <p>
+                <strong>Tipografía:</strong> Familia tipográfica <em>Lora</em> diseñada por 
+                Olga Karpushina y Alexei Vanyashin, licenciada bajo la 
+                <cite>SIL Open Font License (OFL)</cite>.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <address>
+            <strong>Biblioteca Universitaria</strong><br>
+            Centro Regional de Veraguas, Santiago, Panamá<br>
+            <a href="mailto:prestamos@biblioteca.example">prestamos@biblioteca.example</a>
+        </address>
+        <p>
+            Última actualización:
+            <time datetime="2026-12-08">8 de diciembre de 2026</time>.
+        </p>
+        <p><a href="#inicio">Volver arriba</a></p>
+        <p>
+            <small>
+                Proyecto semestral del curso Desarrollo de Software V, Universidad Tecnológica de Panamá, 
+                Centro Regional de Veraguas. Los datos de catálogo y préstamos son ficticios.
+            </small>
+        </p>
+    </footer>
+
+</body>
+</html>
